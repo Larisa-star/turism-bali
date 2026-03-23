@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Bali — Эксклюзивные морские прогулки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #454545;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 62px;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 40px;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .text-main {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .text-secondary {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-block;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: #f9b742;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #ce9e31;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(206, 158, 49, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+        }
+
+        /* ===== HEADER (ME401) ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(6, 23, 48, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 2px 40px rgba(0, 0, 0, 0.2);
+            padding: 12px 0;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-desktop a {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ce9e31;
+            transition: width 0.3s ease;
+        }
+
+        .nav-desktop a:hover {
+            color: #ce9e31;
+        }
+
+        .nav-desktop a:hover::after {
+            width: 100%;
+        }
+
+        /* Burger */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .burger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: all 0.35s ease;
+            transform-origin: center;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5.5px, 5.5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5.5px, -5.5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(6, 23, 48, 0.97);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: #ffffff;
+            transition: color 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .mobile-menu.active a {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .mobile-menu.active a:nth-child(1) { transition-delay: 0.1s; }
+        .mobile-menu.active a:nth-child(2) { transition-delay: 0.2s; }
+        .mobile-menu.active a:nth-child(3) { transition-delay: 0.3s; }
+
+        .mobile-menu a:hover {
+            color: #ce9e31;
+        }
+
+        /* ===== HERO (CR49) ===== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #061730;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-video-bg iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: 177.78vh;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            border: none;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(6, 23, 48, 0.5) 0%,
+                rgba(0, 0, 0, 0.35) 40%,
+                rgba(0, 0, 0, 0.55) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-mobile-bg {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 840px;
+            padding: 0 24px;
+        }
+
+        .hero-content h1 {
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .hero-content .subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 44px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== SERVICES (FR601) ===== */
+        .services {
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 440px;
+            cursor: pointer;
+        }
+
+        .service-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-img {
+            transform: scale(1.06);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(6, 23, 48, 0.05) 0%, rgba(6, 23, 48, 0.82) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            transition: background 0.4s ease;
+        }
+
+        .service-card:hover .service-card-overlay {
+            background: linear-gradient(180deg, rgba(6, 23, 48, 0.1) 0%, rgba(6, 23, 48, 0.9) 100%);
+        }
+
+        .service-card-overlay h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .service-card-overlay p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            font-weight: 300;
+            margin-bottom: 24px;
+            line-height: 1.55;
+        }
+
+        .service-card-overlay .btn {
+            align-self: flex-start;
+            padding: 12px 32px;
+            font-size: 15px;
+        }
+
+        /* ===== ADVANTAGES (TX17N) ===== */
+        .advantages {
+            padding: 100px 0;
+            background: #F4F4F4;
+        }
+
+        .advantages h2 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .advantage-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 32px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .advantage-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #f9b742, #ce9e31);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .advantage-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: #ffffff;
+        }
+
+        .advantage-card h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+            color: #454545;
+        }
+
+        .advantage-card p {
+            font-size: 16px;
+            color: #6b6b6b;
+            line-height: 1.7;
+        }
+
+        /* Bottom row centered */
+        .advantages-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 28px;
+        }
+
+        .advantages-bottom .advantage-card {
+            flex: 0 1 calc(33.333% - 14px);
+        }
+
+        /* ===== STATS (SV203) ===== */
+        .stats {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 56px;
+            font-weight: 400;
+            color: #ce9e31;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: #454545;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 70px;
+            background: #e0e0e0;
+        }
+
+        /* ===== VIDEO SECTION (IM02) ===== */
+        .video-section {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            min-height: 480px;
+            overflow: hidden;
+            background: #061730;
+        }
+
+        .video-section iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: 177.78vh;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            border: none;
+            pointer-events: none;
+        }
+
+        .video-section-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        /* ===== CONCIERGE (FR302N) ===== */
+        .concierge {
+            background: #061730;
+            padding: 100px 0;
+        }
+
+        .concierge .container {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .concierge-content {
+            flex: 1;
+        }
+
+        .concierge-content h2 {
+            color: #ffffff;
+            margin-bottom: 50px;
+        }
+
+        .concierge-features {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .concierge-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .concierge-feature-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(206, 158, 49, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .concierge-feature-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #ce9e31;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .concierge-feature-text h3 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .concierge-feature-text p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        .concierge-image {
+            flex: 1;
+            border-radius: 24px;
+            overflow: hidden;
+            max-height: 580px;
+        }
+
+        .concierge-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+        }
+
+        /* ===== PREMIUM SERVICES (TE605) ===== */
+        .premium {
+            padding: 100px 0;
+        }
+
+        .premium h2 {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .premium-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+        }
+
+        .premium-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .premium-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .premium-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 32px 24px;
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75));
+        }
+
+        .premium-card-overlay h3 {
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+
+        /* ===== CONTACT FORM (BF311N) ===== */
+        .contact-form-section {
+            background: #C6A047;
+            padding: 90px 0;
+        }
+
+        .contact-form-section .container {
+            max-width: 680px;
+        }
+
+        .contact-form-section h2 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 48px;
+            font-size: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 20px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .form-group input:focus {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .form-submit {
+            margin-top: 28px;
+        }
+
+        .form-submit .btn {
+            width: 100%;
+            padding: 20px;
+            background: #ffffff;
+            color: #454545;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+        }
+
+        .form-submit .btn:hover {
+            background: #f4f4f4;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-privacy {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.55;
+        }
+
+        .form-privacy a {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* ===== FOOTER (FT306) ===== */
+        .footer {
+            background: #0a0a0a;
+            padding: 60px 0 40px;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .footer-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-nav a {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: #ce9e31;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-copy {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger .fade-up:nth-child(1) { transition-delay: 0.0s; }
+        .stagger .fade-up:nth-child(2) { transition-delay: 0.12s; }
+        .stagger .fade-up:nth-child(3) { transition-delay: 0.24s; }
+        .stagger .fade-up:nth-child(4) { transition-delay: 0.36s; }
+        .stagger .fade-up:nth-child(5) { transition-delay: 0.48s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            h1 { font-size: 48px; }
+            h2 { font-size: 34px; }
+            h3 { font-size: 26px; }
+
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .advantages-bottom {
+                justify-content: center;
+            }
+
+            .advantages-bottom .advantage-card {
+                flex: 0 1 calc(50% - 14px);
+            }
+
+            .premium-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .concierge .container {
+                flex-direction: column;
+            }
+
+            .concierge-image {
+                width: 100%;
+            }
+
+            .concierge-image img {
+                min-height: 400px;
+            }
+
+            .stats-grid { gap: 50px; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            h2 { font-size: 28px; }
+            h3 { font-size: 22px; }
+            .subtitle { font-size: 17px; }
+
+            .nav-desktop { display: none; }
+            .burger { display: flex; }
+
+            .hero { min-height: 100vh; min-height: 100dvh; }
+            .hero-video-bg { display: none; }
+            .hero-mobile-bg { display: block; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { height: 380px; }
+
+            .advantages-grid { grid-template-columns: 1fr; }
+            .advantages-bottom {
+                flex-direction: column;
+                align-items: center;
+            }
+            .advantages-bottom .advantage-card {
+                flex: 1;
+                width: 100%;
+            }
+
+            .stats-grid {
+                flex-direction: column;
+                gap: 32px;
+            }
+            .stat-divider {
+                width: 60px;
+                height: 1px;
+            }
+            .stat-number { font-size: 44px; }
+
+            .premium-grid { grid-template-columns: 1fr; }
+            .premium-card { height: 320px; }
+
+            .concierge { padding: 70px 0; }
+            .concierge-image img { min-height: 300px; }
+
+            .contact-form-section h2 { font-size: 26px; }
+
+            .video-section {
+                height: 50vh;
+                min-height: 320px;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 30px; }
+            h2 { font-size: 24px; }
+            .service-card { height: 320px; }
+            .service-card-overlay { padding: 28px; }
+            .service-card-overlay h3 { font-size: 22px; }
+            .advantage-card { padding: 30px 24px; }
+            .hero-content { padding: 0 16px; }
+            .btn { padding: 14px 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER (ME401) ===== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <!-- SVG Logo inline — замените на свой logo интенсив.svg при деплое -->
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="#ce9e31" stroke-width="2"/>
+                    <path d="M12 26L20 12L28 26" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="15" y1="22" x2="25" y2="22" stroke="#ce9e31" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">LUXURY BALI</span>
+            </a>
+            <nav class="nav-desktop">
+                <a href="#services">Услуги</a>
+                <a href="#advantages">Почему мы</a>
+                <a href="#contact">Забронировать</a>
+            </nav>
+            <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#services" onclick="closeMenu()">Услуги</a>
+        <a href="#advantages" onclick="closeMenu()">Почему мы</a>
+        <a href="#contact" onclick="closeMenu()">Забронировать</a>
+    </div>
+
+    <!-- ===== HERO (CR49) ===== -->
+    <section class="hero" id="hero">
+        <!-- Kinescope Video Background — начало с 7 сек -->
+        <div class="hero-video-bg">
+            <iframe
+                src="https://kinescope.io/embed/na7fRg71mFpwGm83icL9q7?autoplay=1&muted=1&loop=1&controls=0&t=7"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                allowfullscreen
+            ></iframe>
+        </div>
+
+        <!-- Мобильное фоновое фото — замените src на mob.jpg при деплое -->
+        <img
+            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80"
+            alt="Luxury Yacht Mobile"
+            class="hero-mobile-bg"
+        >
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="fade-up">Эксклюзивные морские прогулки класса люкс</h1>
+            <p class="subtitle fade-up">Откройте для себя райские острова, уединенные пляжи и бирюзовые лагуны в круизе на частной яхте. У&nbsp;нас&nbsp;— лучшие маршруты, персональный сервис и&nbsp;незабываемые эмоции.</p>
+            <a href="#contact" class="btn btn-primary fade-up">Забронировать</a>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES (FR601) ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-grid stagger">
+                <!-- Прогулки на яхте -->
+                <div class="service-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=800&q=80"
+                        alt="Прогулки на яхте"
+                        class="service-card-img"
+                    >
+                    <div class="service-card-overlay">
+                        <h3>Прогулки на яхте</h3>
+                        <p>Незабываемые морские приключения. Исследуйте живописные бухты и скрытые пляжи.</p>
+                        <a href="#" class="btn btn-outline">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Аренда автомобиля -->
+                <div class="service-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80"
+                        alt="Аренда автомобиля"
+                        class="service-card-img"
+                    >
+                    <div class="service-card-overlay">
+                        <h3>Аренда автомобиля</h3>
+                        <p>Элегантные и мощные премиум автомобили. Простой процесс бронирования и полная свобода передвижения.</p>
+                        <a href="#" class="btn btn-outline">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Лакшери сервис -->
+                <div class="service-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80"
+                        alt="Лакшери сервис"
+                        class="service-card-img"
+                    >
+                    <div class="service-card-overlay">
+                        <h3>Лакшери сервис</h3>
+                        <p>Консьерж-сервис 24/7: организация экскурсий, трансферов и индивидуальных мероприятий на высшем уровне.</p>
+                        <a href="#" class="btn btn-outline">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Аренда виллы -->
+                <div class="service-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80"
+                        alt="Аренда виллы"
+                        class="service-card-img"
+                    >
+                    <div class="service-card-overlay">
+                        <h3>Аренда виллы</h3>
+                        <p>Роскошные виллы с бассейнами и панорамными видами. Полная приватность и комфорт для вашего отдыха.</p>
+                        <a href="#" class="btn btn-outline">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADVANTAGES (TX17N) ===== -->
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <h2 class="fade-up">Почему выбирают нас</h2>
+            <div class="advantages-grid stagger">
+                <div class="advantage-card fade-up">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3>Идеальный комфорт</h3>
+                    <p>Мы организуем для вас идеальный отдых на Бали: комфортный, беззаботный и наполненный только приятными впечатлениями, пока все заботы остаются в наших руках.</p>
+                </div>
+                <div class="advantage-card fade-up">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <h3>Персональный маршрут</h3>
+                    <p>Каждое ваше путешествие будет уникальным — мы разрабатываем маршруты и услуги индивидуально, учитывая все ваши пожелания и предпочтения.</p>
+                </div>
+                <div class="advantage-card fade-up">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                    </div>
+                    <h3>Эксклюзивный доступ</h3>
+                    <p>Мы открываем для вас лучшие стороны Бали: уединенные пляжи, секретные бухты, аренда вилл и частные круизы на яхтах в самых живописных местах острова.</p>
+                </div>
+            </div>
+            <div class="advantages-bottom stagger">
+                <div class="advantage-card fade-up">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    </div>
+                    <h3>Экспертное сопровождение</h3>
+                    <p>Наш опыт и знание всех уникальных уголков Бали делают ваше путешествие незабываемым на каждом этапе.</p>
+                </div>
+                <div class="advantage-card fade-up">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <h3>Надежность и доверие</h3>
+                    <p>Мы гарантируем точное исполнение всех ваших запросов и заботимся о каждой детали. От планирования до реализации — ваш отдых в надежных руках.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS (SV203) ===== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-target="150">0+</div>
+                    <div class="stat-label">лакшери яхт</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-target="6">0+</div>
+                    <div class="stat-label">лет опыта</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item fade-up">
+                    <div class="stat-number" data-target="550">0+</div>
+                    <div class="stat-label">довольных клиентов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIDEO BLOCK 2 (IM02) ===== -->
+    <section class="video-section">
+        <!-- Kinescope Video — начало с 140 сек -->
+        <iframe
+            src="https://kinescope.io/embed/na7fRg71mFpwGm83icL9q7?autoplay=1&muted=1&loop=1&controls=0&t=140"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+        ></iframe>
+        <div class="video-section-overlay"></div>
+    </section>
+
+    <!-- ===== CONCIERGE (FR302N) ===== -->
+    <section class="concierge" id="concierge">
+        <div class="container">
+            <div class="concierge-content">
+                <h2 class="fade-up">Забронируйте личный консьерж&#8209;сервис</h2>
+                <div class="concierge-features">
+                    <div class="concierge-feature fade-up">
+                        <div class="concierge-feature-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="concierge-feature-text">
+                            <h3>На связи 24/7</h3>
+                            <p>Всегда рядом, когда вам это нужно.</p>
+                        </div>
+                    </div>
+                    <div class="concierge-feature fade-up">
+                        <div class="concierge-feature-icon">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div class="concierge-feature-text">
+                            <h3>Неограниченные бронирования и&nbsp;изменения</h3>
+                            <p>Гибкость в любом моменте.</p>
+                        </div>
+                    </div>
+                    <div class="concierge-feature fade-up">
+                        <div class="concierge-feature-icon">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div class="concierge-feature-text">
+                            <h3>Индивидуальный маршрут</h3>
+                            <p>Путешествие, созданное специально для вас.</p>
+                        </div>
+                    </div>
+                    <div class="concierge-feature fade-up">
+                        <div class="concierge-feature-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="concierge-feature-text">
+                            <h3>Полная свобода и отсутствие забот</h3>
+                            <p>Мы решаем все вопросы, вы наслаждаетесь отдыхом.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-primary fade-up">Забронировать</a>
+            </div>
+            <div class="concierge-image fade-up">
+                <!-- Консьерж-сервис фото — замените src на консьерж-сервис.jpg при деплое -->
+                <img
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80"
+                    alt="Консьерж-сервис"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PREMIUM SERVICES (TE605) ===== -->
+    <section class="premium">
+        <div class="container">
+            <h2 class="fade-up">Услуги премиум класса</h2>
+            <div class="premium-grid stagger">
+                <div class="premium-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1449965408869-ebd3fee75410?w=500&q=80"
+                        alt="Персональный водитель"
+                    >
+                    <div class="premium-card-overlay">
+                        <h3>Персональный водитель</h3>
+                    </div>
+                </div>
+                <div class="premium-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=500&q=80"
+                        alt="Частный шеф повар"
+                    >
+                    <div class="premium-card-overlay">
+                        <h3>Частный шеф повар</h3>
+                    </div>
+                </div>
+                <div class="premium-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?w=500&q=80"
+                        alt="Бронирование ночных развлечений"
+                    >
+                    <div class="premium-card-overlay">
+                        <h3>Бронирование ночных развлечений</h3>
+                    </div>
+                </div>
+                <div class="premium-card fade-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=500&q=80"
+                        alt="Организация ночных мероприятий"
+                    >
+                    <div class="premium-card-overlay">
+                        <h3>Организация ночных мероприятий</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT FORM (BF311N) ===== -->
+    <section class="contact-form-section" id="contact">
+        <div class="container">
+            <h2 class="fade-up">Заполните форму и мы подготовим для вас персональное предложение</h2>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group fade-up">
+                    <input type="text" name="name" placeholder="Имя" required autocomplete="name">
+                </div>
+                <div class="form-group fade-up">
+                    <input type="tel" name="phone" placeholder="Номер телефона" required autocomplete="tel">
+                </div>
+                <div class="form-group fade-up">
+                    <input type="email" name="email" placeholder="Электронная почта" required autocomplete="email">
+                </div>
+                <div class="form-submit fade-up">
+                    <button type="submit" class="btn">Отправить</button>
+                </div>
+                <p class="form-privacy fade-up">
+                    Нажимая на кнопку, вы соглашаетесь с обработкой ваших персональных данных в&nbsp;соответствии с&nbsp;<a href="#">политикой конфиденциальности</a>.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (FT306) ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="#ce9e31" stroke-width="2"/>
+                    <path d="M12 26L20 12L28 26" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="15" y1="22" x2="25" y2="22" stroke="#ce9e31" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">LUXURY BALI</span>
+            </div>
+            <nav class="footer-nav">
+                <a href="#services">Услуги</a>
+                <a href="#advantages">Почему мы</a>
+                <a href="#contact">Забронировать</a>
+                <a href="#">Политика конфиденциальности</a>
+            </nav>
+            <div class="footer-divider"></div>
+            <p class="footer-copy">&copy; 2026 Luxury Bali. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ======== Burger Menu ========
+        function toggleMenu() {
+            document.getElementById('burger').classList.toggle('active');
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            document.getElementById('burger').classList.remove('active');
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ======== Header Scroll ========
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        // ======== Intersection Observer — Fade Up ========
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+        // ======== Counter Animation ========
+        let counterDone = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterDone) {
+                    counterDone = true;
+                    document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+                        const target = +el.dataset.target;
+                        const duration = 2200;
+                        const start = performance.now();
+
+                        (function update(now) {
+                            const progress = Math.min((now - start) / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.round(eased * target) + '+';
+                            if (progress < 1) requestAnimationFrame(update);
+                        })(start);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsEl = document.querySelector('.stats');
+        if (statsEl) statsObserver.observe(statsEl);
+
+        // ======== Form Submit ========
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
+
+            // Здесь подключите реальную отправку формы
+            console.log('Form:', Object.fromEntries(new FormData(e.target)));
+
+            btn.textContent = 'Отправлено ✓';
+            btn.style.background = '#2e7d32';
+            btn.style.color = '#fff';
+
+            setTimeout(() => {
+                btn.textContent = orig;
+                btn.style.background = '';
+                btn.style.color = '';
+                e.target.reset();
+            }, 3000);
+        }
+
+        // ======== Smooth Scroll ========
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const id = this.getAttribute('href');
+                if (id === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(id);
+                if (target) {
+                    const offset = document.getElementById('header').offsetHeight;
+                    window.scrollTo({
+                        top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
